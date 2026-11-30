@@ -1,0 +1,4 @@
+.sound { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+.sound svg { width: 22px; height: 22px; }
+.sound--light { background: #fff; color: var(--bita-ink); box-shadow: var(--shadow-card); }
+.sound--onblue { background: rgba(255, 255, 255, 0.18); color: #fff; }
