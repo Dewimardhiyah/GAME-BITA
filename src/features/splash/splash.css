@@ -1,0 +1,39 @@
+.splash {
+  position: relative;
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  background: var(--bita-blue);
+  color: #fff;
+  padding: calc(16px + var(--safe-top)) 24px calc(20px + var(--safe-bottom));
+  overflow: hidden;
+}
+/* bentuk dekoratif halus seperti referensi */
+.splash::before, .splash::after {
+  content: ''; position: absolute; border-radius: 22px; background: rgba(255, 255, 255, 0.08); pointer-events: none;
+}
+.splash::before { width: 90px; height: 90px; top: -20px; right: -10px; transform: rotate(18deg); }
+.splash::after { width: 80px; height: 80px; bottom: 170px; left: -24px; transform: rotate(-14deg); }
+
+.splash__sound { align-self: flex-end; z-index: 1; }
+.splash__center { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1; }
+
+.splash__logo { width: min(82%, 340px); height: auto; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0, 0, 40, 0.25)); }
+.splash__name { margin-top: 14px; font-size: clamp(26px, 8vw, 36px); font-weight: 800; letter-spacing: 0.32em; padding-left: 0.32em; }
+.splash__meaning { margin-top: 6px; font-size: 15px; color: rgba(255, 255, 255, 0.9); text-align: center; }
+
+.splash__track { margin-top: 26px; width: min(52%, 200px); height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+.splash__fill { height: 100%; background: var(--bita-orange); border-radius: 3px; transform-origin: left; transition-property: transform; transition-timing-function: cubic-bezier(.4, 0, .2, 1); }
+
+.splash__footer { z-index: 1; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.splash__unuha { width: clamp(56px, 15vw, 72px); height: clamp(56px, 15vw, 72px); display: grid; place-items: center; margin-bottom: 8px; }
+.splash__unuha img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(1); }
+.splash__footer p { font-size: 12px; color: rgba(255, 255, 255, 0.85); }
+.splash__footer strong { font-size: 13px; font-weight: 700; }
+
+@media (max-height: 600px) {
+  .splash__logo { width: min(60%, 240px); }
+  .splash__track { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash__fill { transition-duration: 0.01ms !important; }
+}
